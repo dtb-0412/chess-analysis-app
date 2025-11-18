@@ -1,0 +1,52 @@
+.container {
+    width: 40%;
+    height: calc(80% + 50px);
+    min-width: 40%;
+    margin-left: auto;
+}
+
+.analysis {
+    height: calc(100% - 50px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    border: solid 1px red;
+}
+
+.engine {
+    height: 10%;
+    background: linear-gradient(to bottom, #3c3934, #33312e);
+}
+
+.moves {
+    height: 90%;
+    background-color: #262421;
+    border-top: solid 1px #404040;
+}
+
+.buttons {
+    position: relative;
+    height: 50px;
+    border: solid 1px white;
+}
+
+/* 
+metal top: #3c3934
+metal bot: #33312e
+metal top hover: #44413b
+metal bot hover: #3b3935
+font: #bababa (for move buttons)
+font dim: #949494 (for other buttons & text)
+font dimmer: #6b6b6b (for move count text)
+move count: #33312e
+move button active: #3692e7
+move button hover:  
+
+green button hover: #527b23
+green button hover font: #fff
+green button active: #629924
+green butotn active font: #fff
+
+jump button hover: #326fa5
+*/
