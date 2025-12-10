@@ -1,0 +1,15 @@
+.container {
+    position: relative;
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+    height: 500px;
+    margin: 0 10px;
+    border-radius: 5px;
+    border: solid 1px green;
+
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,77 @@
+.container {
+    position: relative;
+    width: 90%;
+    height: 550px;
+    min-width: 304px;
+    max-width: 500px;
+    margin-top: 50px;
+    border: solid 1px green;
+}
+
+.analysis {
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.engine {
+    height: 10%;
+    background: linear-gradient(to bottom, #3c3934, #33312e);
+}
+
+.moves {
+    height: 90%;
+    background-color: #262421;
+    border-top: solid 1px #404040;
+}
+
+.buttons {
+    position: relative;
+    height: 50px;
+    border: solid 1px white;
+}
+
+@media (min-width: 853px) {
+    .container {
+        min-width: 300px;
+        max-width: 500px;
+        height: 550px;
+        margin-left: auto;
+        margin-top: 0;
+        border: solid 1px red;
+    }
+
+    .analysis {
+        height: 500px;
+    }
+}
+
+@media (min-width: 1243px) {
+    .container {
+        min-width: 300px;
+        max-width: 450px;
+        border: solid 1px blue;
+    }
+}
+
+/* 
+metal top: #3c3934
+metal bot: #33312e
+metal top hover: #44413b
+metal bot hover: #3b3935
+font: #bababa (for move buttons)
+font dim: #949494 (for other buttons & text)
+font dimmer: #6b6b6b (for move count text)
+move count: #33312e
+move button active: #3692e7
+move button hover:  
+
+green button hover: #527b23
+green button hover font: #fff
+green button active: #629924
+green butotn active font: #fff
+
+jump button hover: #326fa5
+*/

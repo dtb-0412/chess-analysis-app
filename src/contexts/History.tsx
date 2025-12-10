@@ -3,57 +3,56 @@ import React, { createContext, useContext, useReducer } from 'react';
 import type { ReactNode } from 'react';
 import type { Key } from 'chessground/types';
 
-type HistoryItem = {
+type Position = {
 	fen: string;
 	lastMove: Key[] | null;
 };
 
 type HistoryState = {
 	index: number;
-	history: HistoryItem[];
+	history: Position[];
 };
 
-type HistoryAction =
-	| { type: 'UPDATE'; index?: number; item: HistoryItem }
-	| { type: 'GO_TO'; index: number }
-	| { type: 'INIT'; item: HistoryItem };
+type HistoryAction = {
+		type: 'UPDATE';
+		item: Position
+	} | {
+		type: 'PLAYBACK';
+		index: number
+	} | {
+		type: 'INIT';
+		item: Position
+	};
 
-const getItem = (state: HistoryState, index?: number): HistoryItem => {
-	return state.history[index ?? state.index] ?? state.history[state.index];
+const getItem = (state: HistoryState, index: number): Position => {
+	return state.history[index] ?? state.history[state.index];
 };
 
-const historyReducer = (
-	state: HistoryState,
-	action: HistoryAction
-): HistoryState => {
+const historyReducer = (state: HistoryState, action: HistoryAction): HistoryState => {
 	switch (action.type) {
 		case 'UPDATE': {
-			const target = action.index ?? state.index;
-			if (target < 0 || target >= state.history.length) {
-				return state;
-			}
+			console.log(`UPDATE History: FEN = ${action.item.fen} - Last move = ${action.item.lastMove}`);
 			// Check for repeat position
-			const newIndex = target + 1;
 			const currentPosition = state.history[state.index];
 			if (currentPosition.fen === action.item.fen) {
 				return state;
 			}
-			// Append new item
-			if (newIndex === state.history.length) {
-				return {
-					index: newIndex,
-					history: [...state.history, action.item],
-				};
-			}
-			// Slice history from index before appending new item
-			const newHistory = state.history.slice(0, newIndex);
-			newHistory.push(action.item);
+			// Update history
+			const newIndex = state.index + 1;
+			const newHistory = newIndex === state.history.length
+				? [...state.history]
+				: state.history.slice(0, newIndex);
+			newHistory.push({
+				fen: action.item.fen,
+				lastMove: action.item.lastMove ? [...action.item.lastMove] : null
+			});
 			return {
 				index: newIndex,
-				history: newHistory,
-			};
+				history: newHistory
+			}
 		}
-		case 'GO_TO': {
+		case 'PLAYBACK': {
+			console.log(`PLAYBACK History: index = ${action.index}`);
 			if (
 				action.index < 0 ||
 				action.index >= state.history.length ||
@@ -61,7 +60,11 @@ const historyReducer = (
 			) {
 				return state;
 			}
-			return { ...state, index: action.index };
+
+			return {
+				...state,
+				index: action.index
+			};
 		}
 		case 'INIT': {
 			if (
@@ -70,21 +73,25 @@ const historyReducer = (
 			) {
 				return state;
 			}
-			return { index: 0, history: [action.item] };
+			return {
+				index: 0,
+				history: [{
+					fen: action.item.fen,
+					lastMove: action.item.lastMove ? [...action.item.lastMove] : null
+				}]
+			};
 		}
 		default:
 			return state;
 	}
 };
 
-const HistoryContext = createContext<
-	[state: HistoryState, dispatch: React.Dispatch<HistoryAction>] | null
->(null);
+const HistoryContext = createContext<[state: HistoryState, dispatch: React.Dispatch<HistoryAction>] | null>(null);
 
 const HistoryProvider = ({ children }: { children: ReactNode }) => {
 	/**
 	 * Currently handling linear chess history with basic crud features
-	 * Later, this will be replaced with a tree-like history structure, and every moves the user make will add a new value to an existing node or create a new node/branch in the history tree. CRUD operations will also be updated.
+	 * Later, this will be replaced with a tree-like history structure
 	 */
 	const [state, dispatch] = useReducer(historyReducer, {
 		index: -1,
@@ -98,7 +105,19 @@ const HistoryProvider = ({ children }: { children: ReactNode }) => {
 	);
 };
 
+const printHistory = (state: HistoryState, index?: number) => {
+	if (index !== undefined) {
+		const item = state.history[index];
+		console.log(`History index ${index}:\nFEN = ${item.fen}\nLast move = ${item.lastMove}`);
+		return;
+	}
+	console.log('Full History:');
+	for (const item of state.history) {
+		console.log(`FEN = ${item.fen}\nLast move = ${item.lastMove}`);
+	}
+};
+
 const useHistory = () => useContext(HistoryContext)!;
 
-export { HistoryProvider, useHistory, getItem };
-export type { HistoryItem, HistoryState };
+export { HistoryProvider, useHistory, getItem, printHistory };
+export type { Position, HistoryState };

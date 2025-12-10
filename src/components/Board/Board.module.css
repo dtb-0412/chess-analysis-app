@@ -1,0 +1,63 @@
+.boardWrapper {
+    position: relative;
+    width: 90%;
+    min-width: 304px;
+    max-width: 550px;
+    flex-shrink: 0;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+}
+
+.promotionOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 50;
+}
+
+.promotionSelection {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 8px;
+    border: solid 1px #ccc;
+    z-index: 100;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.pieceWrapper {
+    display: flex;
+    flex: 1;
+    width: 100%;
+}
+
+.pieceImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    scale: 0.85;
+    transition: 0.15s;
+}
+
+.pieceImage:hover {
+    scale: 0.95;
+    transition: 0.15s;
+}
+
+@media (min-width: 853px) {
+    .boardWrapper {
+        width: 100%;
+        min-width: 450px;
+        max-width: 550px;
+        flex: 1 1 auto;
+    }
+}
+
+@media (min-width: 1243px) {
+    .boardWrapper {
+        min-width: 550px;
+        max-width: 550px;
+        border: solid 1px blue;
+    }
+}

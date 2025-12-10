@@ -1,0 +1,12 @@
+                [Left] [Text] [Gap] [Board] [Eval] [Analysis] [Right] [Viewport]
+Full display
+max              2.5%   any   20px   550px   60px    450px     2.5%
+min              2.5%  250px  20px   550px   60px    300px     2.5%    1243px
+
+Text is hidden
+max              2.5%   0px   0px    550px   60px    500px     2.5%
+min              2.5%   0px   0px    450px   60px    300px     2.5%    853px
+ 
+Vertical stack
+max              2.5%   0px   0px    550px   60px    500px     2.5%
+min              2.5%   0px   0px    304px   60px    304px     2.5%    320px
